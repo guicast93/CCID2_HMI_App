@@ -170,29 +170,8 @@
             this.P1Pipe1PictureBox = new System.Windows.Forms.PictureBox();
             this.P1PumpControlPictureBox = new System.Windows.Forms.PictureBox();
             this.LowLineTabPage = new System.Windows.Forms.TabPage();
-            this.RTUStatusTabPage = new System.Windows.Forms.TabPage();
-            this.SettingsTabPage = new System.Windows.Forms.TabPage();
-            this.ConnectIPButton = new System.Windows.Forms.Button();
-            this.EditIPButton = new System.Windows.Forms.Button();
-            this.IPAddressLabel = new System.Windows.Forms.Label();
-            this.IPAddressTextBox = new System.Windows.Forms.TextBox();
-            this.FourHzPollTimer = new System.Windows.Forms.Timer(this.components);
-            this.TitlePanel = new System.Windows.Forms.Panel();
-            this.PLCStatusLabel = new System.Windows.Forms.Label();
-            this.pictureBox32 = new System.Windows.Forms.PictureBox();
-            this.RTUGroupBox = new System.Windows.Forms.GroupBox();
-            this.NorthRTUGroupBox = new System.Windows.Forms.GroupBox();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.SitePowerPanel = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.PlantLoIntakeAlarmPanel = new System.Windows.Forms.Panel();
-            this.PlantLoIntakeAlarmLabel = new System.Windows.Forms.Label();
-            this.SouthRmIntrusionPanel = new System.Windows.Forms.Panel();
-            this.SouthRmIntrusionLabel = new System.Windows.Forms.Label();
-            this.NorthRmIntrusionPanel = new System.Windows.Forms.Panel();
-            this.NorthRmIntrusionLabel = new System.Windows.Forms.Label();
-            this.RTUIntrusionPanel = new System.Windows.Forms.Panel();
-            this.label5 = new System.Windows.Forms.Label();
+            this.LoLineLockoutAlarmPanel = new System.Windows.Forms.Panel();
+            this.LoLineLockoutAlarmLabel = new System.Windows.Forms.Label();
             this.LoMCCHCPowerPanel = new System.Windows.Forms.Panel();
             this.LoMCCHCPowerLabel = new System.Windows.Forms.Label();
             this.LoDischFlowFTTextBox = new System.Windows.Forms.TextBox();
@@ -330,8 +309,36 @@
             this.P5ValveControlPictureBox = new System.Windows.Forms.PictureBox();
             this.pictureBox69 = new System.Windows.Forms.PictureBox();
             this.P5PumpControlPictureBox = new System.Windows.Forms.PictureBox();
-            this.LoLineLockoutAlarmPanel = new System.Windows.Forms.Panel();
-            this.LoLineLockoutAlarmLabel = new System.Windows.Forms.Label();
+            this.RTUStatusTabPage = new System.Windows.Forms.TabPage();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.SouthRmIntrusionPanel = new System.Windows.Forms.Panel();
+            this.SouthRmIntrusionLabel = new System.Windows.Forms.Label();
+            this.NorthRTUGroupBox = new System.Windows.Forms.GroupBox();
+            this.NorthRmIntrusionPanel = new System.Windows.Forms.Panel();
+            this.NorthRmIntrusionLabel = new System.Windows.Forms.Label();
+            this.RTUGroupBox = new System.Windows.Forms.GroupBox();
+            this.RTUIntrusionPanel = new System.Windows.Forms.Panel();
+            this.label5 = new System.Windows.Forms.Label();
+            this.PlantLoIntakeAlarmPanel = new System.Windows.Forms.Panel();
+            this.PlantLoIntakeAlarmLabel = new System.Windows.Forms.Label();
+            this.SitePowerPanel = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.SettingsTabPage = new System.Windows.Forms.TabPage();
+            this.ConnectIPButton = new System.Windows.Forms.Button();
+            this.EditIPButton = new System.Windows.Forms.Button();
+            this.IPAddressLabel = new System.Windows.Forms.Label();
+            this.IPAddressTextBox = new System.Windows.Forms.TextBox();
+            this.FourHzPollTimer = new System.Windows.Forms.Timer(this.components);
+            this.TitlePanel = new System.Windows.Forms.Panel();
+            this.P7AlarmOverviewLabel = new System.Windows.Forms.Label();
+            this.P6AlarmOverviewLabel = new System.Windows.Forms.Label();
+            this.P5AlarmOverviewLabel = new System.Windows.Forms.Label();
+            this.P3AlarmOverviewLabel = new System.Windows.Forms.Label();
+            this.P2AlarmOverviewLabel = new System.Windows.Forms.Label();
+            this.P1AlarmOverviewLabel = new System.Windows.Forms.Label();
+            this.AlarmBanner = new System.Windows.Forms.Label();
+            this.PLCStatusLabel = new System.Windows.Forms.Label();
+            this.pictureBox32 = new System.Windows.Forms.PictureBox();
             this.MainWindowTabControl.SuspendLayout();
             this.HiLineTabPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox31)).BeginInit();
@@ -381,13 +388,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.P1Pipe1PictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.P1PumpControlPictureBox)).BeginInit();
             this.LowLineTabPage.SuspendLayout();
-            this.RTUStatusTabPage.SuspendLayout();
-            this.SettingsTabPage.SuspendLayout();
-            this.TitlePanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox32)).BeginInit();
-            this.RTUGroupBox.SuspendLayout();
-            this.NorthRTUGroupBox.SuspendLayout();
-            this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox13)).BeginInit();
@@ -434,6 +434,13 @@
             ((System.ComponentModel.ISupportInitialize)(this.P5ValveControlPictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox69)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.P5PumpControlPictureBox)).BeginInit();
+            this.RTUStatusTabPage.SuspendLayout();
+            this.groupBox1.SuspendLayout();
+            this.NorthRTUGroupBox.SuspendLayout();
+            this.RTUGroupBox.SuspendLayout();
+            this.SettingsTabPage.SuspendLayout();
+            this.TitlePanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox32)).BeginInit();
             this.SuspendLayout();
             // 
             // MainWindowTabControl
@@ -445,10 +452,10 @@
             this.MainWindowTabControl.Dock = System.Windows.Forms.DockStyle.Fill;
             this.MainWindowTabControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.MainWindowTabControl.ItemSize = new System.Drawing.Size(150, 50);
-            this.MainWindowTabControl.Location = new System.Drawing.Point(0, 100);
+            this.MainWindowTabControl.Location = new System.Drawing.Point(0, 200);
             this.MainWindowTabControl.Name = "MainWindowTabControl";
             this.MainWindowTabControl.SelectedIndex = 0;
-            this.MainWindowTabControl.Size = new System.Drawing.Size(1904, 941);
+            this.MainWindowTabControl.Size = new System.Drawing.Size(1904, 841);
             this.MainWindowTabControl.TabIndex = 0;
             // 
             // HiLineTabPage
@@ -493,7 +500,7 @@
             this.HiLineTabPage.Location = new System.Drawing.Point(4, 54);
             this.HiLineTabPage.Name = "HiLineTabPage";
             this.HiLineTabPage.Padding = new System.Windows.Forms.Padding(3);
-            this.HiLineTabPage.Size = new System.Drawing.Size(1896, 883);
+            this.HiLineTabPage.Size = new System.Drawing.Size(1896, 783);
             this.HiLineTabPage.TabIndex = 0;
             this.HiLineTabPage.Text = "Hi Line";
             // 
@@ -748,9 +755,9 @@
             this.P4PumpAuxLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.P4PumpAuxLabel.Location = new System.Drawing.Point(159, 232);
             this.P4PumpAuxLabel.Name = "P4PumpAuxLabel";
-            this.P4PumpAuxLabel.Size = new System.Drawing.Size(75, 15);
+            this.P4PumpAuxLabel.Size = new System.Drawing.Size(106, 15);
             this.P4PumpAuxLabel.TabIndex = 28;
-            this.P4PumpAuxLabel.Text = "Pump Aux:";
+            this.P4PumpAuxLabel.Text = "Pump Running:";
             // 
             // P4PumpAuxPanel
             // 
@@ -1043,9 +1050,9 @@
             this.P3PumpAuxLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.P3PumpAuxLabel.Location = new System.Drawing.Point(159, 232);
             this.P3PumpAuxLabel.Name = "P3PumpAuxLabel";
-            this.P3PumpAuxLabel.Size = new System.Drawing.Size(75, 15);
+            this.P3PumpAuxLabel.Size = new System.Drawing.Size(106, 15);
             this.P3PumpAuxLabel.TabIndex = 28;
-            this.P3PumpAuxLabel.Text = "Pump Aux:";
+            this.P3PumpAuxLabel.Text = "Pump Running:";
             // 
             // P3PumpAuxPanel
             // 
@@ -1391,9 +1398,9 @@
             this.P2PumpAuxLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.P2PumpAuxLabel.Location = new System.Drawing.Point(159, 232);
             this.P2PumpAuxLabel.Name = "P2PumpAuxLabel";
-            this.P2PumpAuxLabel.Size = new System.Drawing.Size(75, 15);
+            this.P2PumpAuxLabel.Size = new System.Drawing.Size(106, 15);
             this.P2PumpAuxLabel.TabIndex = 28;
-            this.P2PumpAuxLabel.Text = "Pump Aux:";
+            this.P2PumpAuxLabel.Text = "Pump Running:";
             // 
             // P2PumpAuxPanel
             // 
@@ -1805,9 +1812,9 @@
             this.P1PumpAuxLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.P1PumpAuxLabel.Location = new System.Drawing.Point(159, 232);
             this.P1PumpAuxLabel.Name = "P1PumpAuxLabel";
-            this.P1PumpAuxLabel.Size = new System.Drawing.Size(75, 15);
+            this.P1PumpAuxLabel.Size = new System.Drawing.Size(106, 15);
             this.P1PumpAuxLabel.TabIndex = 28;
-            this.P1PumpAuxLabel.Text = "Pump Aux:";
+            this.P1PumpAuxLabel.Text = "Pump Running:";
             // 
             // P1PumpAuxPanel
             // 
@@ -2031,245 +2038,29 @@
             this.LowLineTabPage.Location = new System.Drawing.Point(4, 54);
             this.LowLineTabPage.Name = "LowLineTabPage";
             this.LowLineTabPage.Padding = new System.Windows.Forms.Padding(3);
-            this.LowLineTabPage.Size = new System.Drawing.Size(1896, 883);
+            this.LowLineTabPage.Size = new System.Drawing.Size(1896, 783);
             this.LowLineTabPage.TabIndex = 1;
             this.LowLineTabPage.Text = "Low Line";
             // 
-            // RTUStatusTabPage
+            // LoLineLockoutAlarmPanel
             // 
-            this.RTUStatusTabPage.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.RTUStatusTabPage.Controls.Add(this.groupBox1);
-            this.RTUStatusTabPage.Controls.Add(this.NorthRTUGroupBox);
-            this.RTUStatusTabPage.Controls.Add(this.RTUGroupBox);
-            this.RTUStatusTabPage.Location = new System.Drawing.Point(4, 54);
-            this.RTUStatusTabPage.Name = "RTUStatusTabPage";
-            this.RTUStatusTabPage.Padding = new System.Windows.Forms.Padding(3);
-            this.RTUStatusTabPage.Size = new System.Drawing.Size(1896, 883);
-            this.RTUStatusTabPage.TabIndex = 2;
-            this.RTUStatusTabPage.Text = "RTU Status";
+            this.LoLineLockoutAlarmPanel.BackColor = System.Drawing.Color.Transparent;
+            this.LoLineLockoutAlarmPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.LoLineLockoutAlarmPanel.Location = new System.Drawing.Point(992, 719);
+            this.LoLineLockoutAlarmPanel.Name = "LoLineLockoutAlarmPanel";
+            this.LoLineLockoutAlarmPanel.Size = new System.Drawing.Size(16, 16);
+            this.LoLineLockoutAlarmPanel.TabIndex = 96;
             // 
-            // SettingsTabPage
+            // LoLineLockoutAlarmLabel
             // 
-            this.SettingsTabPage.Controls.Add(this.ConnectIPButton);
-            this.SettingsTabPage.Controls.Add(this.EditIPButton);
-            this.SettingsTabPage.Controls.Add(this.IPAddressLabel);
-            this.SettingsTabPage.Controls.Add(this.IPAddressTextBox);
-            this.SettingsTabPage.Location = new System.Drawing.Point(4, 54);
-            this.SettingsTabPage.Name = "SettingsTabPage";
-            this.SettingsTabPage.Padding = new System.Windows.Forms.Padding(3);
-            this.SettingsTabPage.Size = new System.Drawing.Size(1896, 883);
-            this.SettingsTabPage.TabIndex = 3;
-            this.SettingsTabPage.Text = "Settings";
-            this.SettingsTabPage.UseVisualStyleBackColor = true;
-            // 
-            // ConnectIPButton
-            // 
-            this.ConnectIPButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ConnectIPButton.Location = new System.Drawing.Point(319, 44);
-            this.ConnectIPButton.Name = "ConnectIPButton";
-            this.ConnectIPButton.Size = new System.Drawing.Size(140, 28);
-            this.ConnectIPButton.TabIndex = 15;
-            this.ConnectIPButton.Text = "Save and Connect";
-            this.ConnectIPButton.UseVisualStyleBackColor = true;
-            this.ConnectIPButton.Click += new System.EventHandler(this.ConnectIPButton_Click);
-            // 
-            // EditIPButton
-            // 
-            this.EditIPButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.EditIPButton.Location = new System.Drawing.Point(234, 44);
-            this.EditIPButton.Name = "EditIPButton";
-            this.EditIPButton.Size = new System.Drawing.Size(65, 28);
-            this.EditIPButton.TabIndex = 14;
-            this.EditIPButton.Text = "Edit";
-            this.EditIPButton.UseVisualStyleBackColor = true;
-            this.EditIPButton.Click += new System.EventHandler(this.EditIPButton_Click);
-            // 
-            // IPAddressLabel
-            // 
-            this.IPAddressLabel.AutoSize = true;
-            this.IPAddressLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.IPAddressLabel.Location = new System.Drawing.Point(75, 22);
-            this.IPAddressLabel.Name = "IPAddressLabel";
-            this.IPAddressLabel.Size = new System.Drawing.Size(87, 16);
-            this.IPAddressLabel.TabIndex = 13;
-            this.IPAddressLabel.Text = "IP Address:";
-            // 
-            // IPAddressTextBox
-            // 
-            this.IPAddressTextBox.BackColor = System.Drawing.Color.Silver;
-            this.IPAddressTextBox.Enabled = false;
-            this.IPAddressTextBox.Location = new System.Drawing.Point(38, 41);
-            this.IPAddressTextBox.Name = "IPAddressTextBox";
-            this.IPAddressTextBox.Size = new System.Drawing.Size(176, 29);
-            this.IPAddressTextBox.TabIndex = 12;
-            // 
-            // FourHzPollTimer
-            // 
-            this.FourHzPollTimer.Enabled = true;
-            this.FourHzPollTimer.Interval = 250;
-            this.FourHzPollTimer.Tick += new System.EventHandler(this.FourHzPollTimer_Tick);
-            // 
-            // TitlePanel
-            // 
-            this.TitlePanel.Controls.Add(this.PLCStatusLabel);
-            this.TitlePanel.Controls.Add(this.pictureBox32);
-            this.TitlePanel.Dock = System.Windows.Forms.DockStyle.Top;
-            this.TitlePanel.Location = new System.Drawing.Point(0, 0);
-            this.TitlePanel.Name = "TitlePanel";
-            this.TitlePanel.Size = new System.Drawing.Size(1904, 100);
-            this.TitlePanel.TabIndex = 1;
-            // 
-            // PLCStatusLabel
-            // 
-            this.PLCStatusLabel.AutoSize = true;
-            this.PLCStatusLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PLCStatusLabel.Location = new System.Drawing.Point(12, 72);
-            this.PLCStatusLabel.Name = "PLCStatusLabel";
-            this.PLCStatusLabel.Size = new System.Drawing.Size(167, 25);
-            this.PLCStatusLabel.TabIndex = 56;
-            this.PLCStatusLabel.Text = "PLCStatusLabel";
-            // 
-            // pictureBox32
-            // 
-            this.pictureBox32.Image = global::CCDI2_HMI_App.Properties.Resources.CCID2Logo;
-            this.pictureBox32.Location = new System.Drawing.Point(850, 0);
-            this.pictureBox32.Name = "pictureBox32";
-            this.pictureBox32.Size = new System.Drawing.Size(155, 97);
-            this.pictureBox32.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox32.TabIndex = 55;
-            this.pictureBox32.TabStop = false;
-            // 
-            // RTUGroupBox
-            // 
-            this.RTUGroupBox.Controls.Add(this.RTUIntrusionPanel);
-            this.RTUGroupBox.Controls.Add(this.label5);
-            this.RTUGroupBox.Controls.Add(this.PlantLoIntakeAlarmPanel);
-            this.RTUGroupBox.Controls.Add(this.PlantLoIntakeAlarmLabel);
-            this.RTUGroupBox.Controls.Add(this.SitePowerPanel);
-            this.RTUGroupBox.Controls.Add(this.label1);
-            this.RTUGroupBox.Location = new System.Drawing.Point(809, 207);
-            this.RTUGroupBox.Name = "RTUGroupBox";
-            this.RTUGroupBox.Size = new System.Drawing.Size(220, 199);
-            this.RTUGroupBox.TabIndex = 0;
-            this.RTUGroupBox.TabStop = false;
-            this.RTUGroupBox.Text = "Main RTU";
-            // 
-            // NorthRTUGroupBox
-            // 
-            this.NorthRTUGroupBox.Controls.Add(this.NorthRmIntrusionPanel);
-            this.NorthRTUGroupBox.Controls.Add(this.NorthRmIntrusionLabel);
-            this.NorthRTUGroupBox.Location = new System.Drawing.Point(644, 436);
-            this.NorthRTUGroupBox.Name = "NorthRTUGroupBox";
-            this.NorthRTUGroupBox.Size = new System.Drawing.Size(198, 108);
-            this.NorthRTUGroupBox.TabIndex = 1;
-            this.NorthRTUGroupBox.TabStop = false;
-            this.NorthRTUGroupBox.Text = "North RTU";
-            // 
-            // groupBox1
-            // 
-            this.groupBox1.Controls.Add(this.SouthRmIntrusionPanel);
-            this.groupBox1.Controls.Add(this.SouthRmIntrusionLabel);
-            this.groupBox1.Location = new System.Drawing.Point(997, 436);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(202, 108);
-            this.groupBox1.TabIndex = 2;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "South RTU";
-            // 
-            // SitePowerPanel
-            // 
-            this.SitePowerPanel.BackColor = System.Drawing.Color.Transparent;
-            this.SitePowerPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.SitePowerPanel.Location = new System.Drawing.Point(167, 43);
-            this.SitePowerPanel.Name = "SitePowerPanel";
-            this.SitePowerPanel.Size = new System.Drawing.Size(16, 16);
-            this.SitePowerPanel.TabIndex = 26;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(6, 43);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(76, 15);
-            this.label1.TabIndex = 27;
-            this.label1.Text = "Site Power";
-            // 
-            // PlantLoIntakeAlarmPanel
-            // 
-            this.PlantLoIntakeAlarmPanel.BackColor = System.Drawing.Color.Transparent;
-            this.PlantLoIntakeAlarmPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.PlantLoIntakeAlarmPanel.Location = new System.Drawing.Point(167, 76);
-            this.PlantLoIntakeAlarmPanel.Name = "PlantLoIntakeAlarmPanel";
-            this.PlantLoIntakeAlarmPanel.Size = new System.Drawing.Size(16, 16);
-            this.PlantLoIntakeAlarmPanel.TabIndex = 28;
-            // 
-            // PlantLoIntakeAlarmLabel
-            // 
-            this.PlantLoIntakeAlarmLabel.AutoSize = true;
-            this.PlantLoIntakeAlarmLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PlantLoIntakeAlarmLabel.Location = new System.Drawing.Point(6, 76);
-            this.PlantLoIntakeAlarmLabel.Name = "PlantLoIntakeAlarmLabel";
-            this.PlantLoIntakeAlarmLabel.Size = new System.Drawing.Size(154, 15);
-            this.PlantLoIntakeAlarmLabel.TabIndex = 29;
-            this.PlantLoIntakeAlarmLabel.Text = "Plant Low Intake Alarm";
-            // 
-            // SouthRmIntrusionPanel
-            // 
-            this.SouthRmIntrusionPanel.BackColor = System.Drawing.Color.Transparent;
-            this.SouthRmIntrusionPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.SouthRmIntrusionPanel.Location = new System.Drawing.Point(167, 47);
-            this.SouthRmIntrusionPanel.Name = "SouthRmIntrusionPanel";
-            this.SouthRmIntrusionPanel.Size = new System.Drawing.Size(16, 16);
-            this.SouthRmIntrusionPanel.TabIndex = 28;
-            // 
-            // SouthRmIntrusionLabel
-            // 
-            this.SouthRmIntrusionLabel.AutoSize = true;
-            this.SouthRmIntrusionLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.SouthRmIntrusionLabel.Location = new System.Drawing.Point(6, 47);
-            this.SouthRmIntrusionLabel.Name = "SouthRmIntrusionLabel";
-            this.SouthRmIntrusionLabel.Size = new System.Drawing.Size(95, 15);
-            this.SouthRmIntrusionLabel.TabIndex = 29;
-            this.SouthRmIntrusionLabel.Text = "RTU Intrusion";
-            // 
-            // NorthRmIntrusionPanel
-            // 
-            this.NorthRmIntrusionPanel.BackColor = System.Drawing.Color.Transparent;
-            this.NorthRmIntrusionPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.NorthRmIntrusionPanel.Location = new System.Drawing.Point(172, 46);
-            this.NorthRmIntrusionPanel.Name = "NorthRmIntrusionPanel";
-            this.NorthRmIntrusionPanel.Size = new System.Drawing.Size(16, 16);
-            this.NorthRmIntrusionPanel.TabIndex = 30;
-            // 
-            // NorthRmIntrusionLabel
-            // 
-            this.NorthRmIntrusionLabel.AutoSize = true;
-            this.NorthRmIntrusionLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.NorthRmIntrusionLabel.Location = new System.Drawing.Point(11, 46);
-            this.NorthRmIntrusionLabel.Name = "NorthRmIntrusionLabel";
-            this.NorthRmIntrusionLabel.Size = new System.Drawing.Size(95, 15);
-            this.NorthRmIntrusionLabel.TabIndex = 31;
-            this.NorthRmIntrusionLabel.Text = "RTU Intrusion";
-            // 
-            // RTUIntrusionPanel
-            // 
-            this.RTUIntrusionPanel.BackColor = System.Drawing.Color.Transparent;
-            this.RTUIntrusionPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.RTUIntrusionPanel.Location = new System.Drawing.Point(167, 109);
-            this.RTUIntrusionPanel.Name = "RTUIntrusionPanel";
-            this.RTUIntrusionPanel.Size = new System.Drawing.Size(16, 16);
-            this.RTUIntrusionPanel.TabIndex = 30;
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(6, 109);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(95, 15);
-            this.label5.TabIndex = 31;
-            this.label5.Text = "RTU Intrusion";
+            this.LoLineLockoutAlarmLabel.AutoSize = true;
+            this.LoLineLockoutAlarmLabel.BackColor = System.Drawing.Color.Transparent;
+            this.LoLineLockoutAlarmLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LoLineLockoutAlarmLabel.Location = new System.Drawing.Point(814, 719);
+            this.LoLineLockoutAlarmLabel.Name = "LoLineLockoutAlarmLabel";
+            this.LoLineLockoutAlarmLabel.Size = new System.Drawing.Size(150, 15);
+            this.LoLineLockoutAlarmLabel.TabIndex = 95;
+            this.LoLineLockoutAlarmLabel.Text = "Lo Line Lockout Alarm";
             // 
             // LoMCCHCPowerPanel
             // 
@@ -2522,9 +2313,9 @@
             this.P8PumpAuxLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.P8PumpAuxLabel.Location = new System.Drawing.Point(159, 232);
             this.P8PumpAuxLabel.Name = "P8PumpAuxLabel";
-            this.P8PumpAuxLabel.Size = new System.Drawing.Size(75, 15);
+            this.P8PumpAuxLabel.Size = new System.Drawing.Size(106, 15);
             this.P8PumpAuxLabel.TabIndex = 28;
-            this.P8PumpAuxLabel.Text = "Pump Aux:";
+            this.P8PumpAuxLabel.Text = "Pump Running:";
             // 
             // P8PumpAuxPanel
             // 
@@ -2817,9 +2608,9 @@
             this.P7PumpAuxLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.P7PumpAuxLabel.Location = new System.Drawing.Point(159, 232);
             this.P7PumpAuxLabel.Name = "P7PumpAuxLabel";
-            this.P7PumpAuxLabel.Size = new System.Drawing.Size(75, 15);
+            this.P7PumpAuxLabel.Size = new System.Drawing.Size(106, 15);
             this.P7PumpAuxLabel.TabIndex = 28;
-            this.P7PumpAuxLabel.Text = "Pump Aux:";
+            this.P7PumpAuxLabel.Text = "Pump Running:";
             // 
             // P7PumpAuxPanel
             // 
@@ -3165,9 +2956,9 @@
             this.P6PumpAuxLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.P6PumpAuxLabel.Location = new System.Drawing.Point(159, 232);
             this.P6PumpAuxLabel.Name = "P6PumpAuxLabel";
-            this.P6PumpAuxLabel.Size = new System.Drawing.Size(75, 15);
+            this.P6PumpAuxLabel.Size = new System.Drawing.Size(106, 15);
             this.P6PumpAuxLabel.TabIndex = 28;
-            this.P6PumpAuxLabel.Text = "Pump Aux:";
+            this.P6PumpAuxLabel.Text = "Pump Running:";
             // 
             // P6PumpAuxPanel
             // 
@@ -3579,9 +3370,9 @@
             this.P5PumpAuxLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.P5PumpAuxLabel.Location = new System.Drawing.Point(159, 232);
             this.P5PumpAuxLabel.Name = "P5PumpAuxLabel";
-            this.P5PumpAuxLabel.Size = new System.Drawing.Size(75, 15);
+            this.P5PumpAuxLabel.Size = new System.Drawing.Size(106, 15);
             this.P5PumpAuxLabel.TabIndex = 28;
-            this.P5PumpAuxLabel.Text = "Pump Aux:";
+            this.P5PumpAuxLabel.Text = "Pump Running:";
             // 
             // P5PumpAuxPanel
             // 
@@ -3762,25 +3553,316 @@
             this.P5PumpControlPictureBox.TabStop = false;
             this.P5PumpControlPictureBox.Click += new System.EventHandler(this.P5PumpControlPictureBox_Click);
             // 
-            // LoLineLockoutAlarmPanel
+            // RTUStatusTabPage
             // 
-            this.LoLineLockoutAlarmPanel.BackColor = System.Drawing.Color.Transparent;
-            this.LoLineLockoutAlarmPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.LoLineLockoutAlarmPanel.Location = new System.Drawing.Point(992, 719);
-            this.LoLineLockoutAlarmPanel.Name = "LoLineLockoutAlarmPanel";
-            this.LoLineLockoutAlarmPanel.Size = new System.Drawing.Size(16, 16);
-            this.LoLineLockoutAlarmPanel.TabIndex = 96;
+            this.RTUStatusTabPage.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.RTUStatusTabPage.Controls.Add(this.groupBox1);
+            this.RTUStatusTabPage.Controls.Add(this.NorthRTUGroupBox);
+            this.RTUStatusTabPage.Controls.Add(this.RTUGroupBox);
+            this.RTUStatusTabPage.Location = new System.Drawing.Point(4, 54);
+            this.RTUStatusTabPage.Name = "RTUStatusTabPage";
+            this.RTUStatusTabPage.Padding = new System.Windows.Forms.Padding(3);
+            this.RTUStatusTabPage.Size = new System.Drawing.Size(1896, 783);
+            this.RTUStatusTabPage.TabIndex = 2;
+            this.RTUStatusTabPage.Text = "RTU Status";
             // 
-            // LoLineLockoutAlarmLabel
+            // groupBox1
             // 
-            this.LoLineLockoutAlarmLabel.AutoSize = true;
-            this.LoLineLockoutAlarmLabel.BackColor = System.Drawing.Color.Transparent;
-            this.LoLineLockoutAlarmLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LoLineLockoutAlarmLabel.Location = new System.Drawing.Point(814, 719);
-            this.LoLineLockoutAlarmLabel.Name = "LoLineLockoutAlarmLabel";
-            this.LoLineLockoutAlarmLabel.Size = new System.Drawing.Size(150, 15);
-            this.LoLineLockoutAlarmLabel.TabIndex = 95;
-            this.LoLineLockoutAlarmLabel.Text = "Lo Line Lockout Alarm";
+            this.groupBox1.Controls.Add(this.SouthRmIntrusionPanel);
+            this.groupBox1.Controls.Add(this.SouthRmIntrusionLabel);
+            this.groupBox1.Location = new System.Drawing.Point(997, 436);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(202, 108);
+            this.groupBox1.TabIndex = 2;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "South RTU";
+            // 
+            // SouthRmIntrusionPanel
+            // 
+            this.SouthRmIntrusionPanel.BackColor = System.Drawing.Color.Transparent;
+            this.SouthRmIntrusionPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.SouthRmIntrusionPanel.Location = new System.Drawing.Point(167, 47);
+            this.SouthRmIntrusionPanel.Name = "SouthRmIntrusionPanel";
+            this.SouthRmIntrusionPanel.Size = new System.Drawing.Size(16, 16);
+            this.SouthRmIntrusionPanel.TabIndex = 28;
+            // 
+            // SouthRmIntrusionLabel
+            // 
+            this.SouthRmIntrusionLabel.AutoSize = true;
+            this.SouthRmIntrusionLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.SouthRmIntrusionLabel.Location = new System.Drawing.Point(6, 47);
+            this.SouthRmIntrusionLabel.Name = "SouthRmIntrusionLabel";
+            this.SouthRmIntrusionLabel.Size = new System.Drawing.Size(95, 15);
+            this.SouthRmIntrusionLabel.TabIndex = 29;
+            this.SouthRmIntrusionLabel.Text = "RTU Intrusion";
+            // 
+            // NorthRTUGroupBox
+            // 
+            this.NorthRTUGroupBox.Controls.Add(this.NorthRmIntrusionPanel);
+            this.NorthRTUGroupBox.Controls.Add(this.NorthRmIntrusionLabel);
+            this.NorthRTUGroupBox.Location = new System.Drawing.Point(644, 436);
+            this.NorthRTUGroupBox.Name = "NorthRTUGroupBox";
+            this.NorthRTUGroupBox.Size = new System.Drawing.Size(198, 108);
+            this.NorthRTUGroupBox.TabIndex = 1;
+            this.NorthRTUGroupBox.TabStop = false;
+            this.NorthRTUGroupBox.Text = "North RTU";
+            // 
+            // NorthRmIntrusionPanel
+            // 
+            this.NorthRmIntrusionPanel.BackColor = System.Drawing.Color.Transparent;
+            this.NorthRmIntrusionPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.NorthRmIntrusionPanel.Location = new System.Drawing.Point(172, 46);
+            this.NorthRmIntrusionPanel.Name = "NorthRmIntrusionPanel";
+            this.NorthRmIntrusionPanel.Size = new System.Drawing.Size(16, 16);
+            this.NorthRmIntrusionPanel.TabIndex = 30;
+            // 
+            // NorthRmIntrusionLabel
+            // 
+            this.NorthRmIntrusionLabel.AutoSize = true;
+            this.NorthRmIntrusionLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.NorthRmIntrusionLabel.Location = new System.Drawing.Point(11, 46);
+            this.NorthRmIntrusionLabel.Name = "NorthRmIntrusionLabel";
+            this.NorthRmIntrusionLabel.Size = new System.Drawing.Size(95, 15);
+            this.NorthRmIntrusionLabel.TabIndex = 31;
+            this.NorthRmIntrusionLabel.Text = "RTU Intrusion";
+            // 
+            // RTUGroupBox
+            // 
+            this.RTUGroupBox.Controls.Add(this.RTUIntrusionPanel);
+            this.RTUGroupBox.Controls.Add(this.label5);
+            this.RTUGroupBox.Controls.Add(this.PlantLoIntakeAlarmPanel);
+            this.RTUGroupBox.Controls.Add(this.PlantLoIntakeAlarmLabel);
+            this.RTUGroupBox.Controls.Add(this.SitePowerPanel);
+            this.RTUGroupBox.Controls.Add(this.label1);
+            this.RTUGroupBox.Location = new System.Drawing.Point(809, 207);
+            this.RTUGroupBox.Name = "RTUGroupBox";
+            this.RTUGroupBox.Size = new System.Drawing.Size(220, 199);
+            this.RTUGroupBox.TabIndex = 0;
+            this.RTUGroupBox.TabStop = false;
+            this.RTUGroupBox.Text = "Main RTU";
+            // 
+            // RTUIntrusionPanel
+            // 
+            this.RTUIntrusionPanel.BackColor = System.Drawing.Color.Transparent;
+            this.RTUIntrusionPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.RTUIntrusionPanel.Location = new System.Drawing.Point(167, 109);
+            this.RTUIntrusionPanel.Name = "RTUIntrusionPanel";
+            this.RTUIntrusionPanel.Size = new System.Drawing.Size(16, 16);
+            this.RTUIntrusionPanel.TabIndex = 30;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(6, 109);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(95, 15);
+            this.label5.TabIndex = 31;
+            this.label5.Text = "RTU Intrusion";
+            // 
+            // PlantLoIntakeAlarmPanel
+            // 
+            this.PlantLoIntakeAlarmPanel.BackColor = System.Drawing.Color.Transparent;
+            this.PlantLoIntakeAlarmPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.PlantLoIntakeAlarmPanel.Location = new System.Drawing.Point(167, 76);
+            this.PlantLoIntakeAlarmPanel.Name = "PlantLoIntakeAlarmPanel";
+            this.PlantLoIntakeAlarmPanel.Size = new System.Drawing.Size(16, 16);
+            this.PlantLoIntakeAlarmPanel.TabIndex = 28;
+            // 
+            // PlantLoIntakeAlarmLabel
+            // 
+            this.PlantLoIntakeAlarmLabel.AutoSize = true;
+            this.PlantLoIntakeAlarmLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.PlantLoIntakeAlarmLabel.Location = new System.Drawing.Point(6, 76);
+            this.PlantLoIntakeAlarmLabel.Name = "PlantLoIntakeAlarmLabel";
+            this.PlantLoIntakeAlarmLabel.Size = new System.Drawing.Size(154, 15);
+            this.PlantLoIntakeAlarmLabel.TabIndex = 29;
+            this.PlantLoIntakeAlarmLabel.Text = "Plant Low Intake Alarm";
+            // 
+            // SitePowerPanel
+            // 
+            this.SitePowerPanel.BackColor = System.Drawing.Color.Transparent;
+            this.SitePowerPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.SitePowerPanel.Location = new System.Drawing.Point(167, 43);
+            this.SitePowerPanel.Name = "SitePowerPanel";
+            this.SitePowerPanel.Size = new System.Drawing.Size(16, 16);
+            this.SitePowerPanel.TabIndex = 26;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(6, 43);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(76, 15);
+            this.label1.TabIndex = 27;
+            this.label1.Text = "Site Power";
+            // 
+            // SettingsTabPage
+            // 
+            this.SettingsTabPage.Controls.Add(this.ConnectIPButton);
+            this.SettingsTabPage.Controls.Add(this.EditIPButton);
+            this.SettingsTabPage.Controls.Add(this.IPAddressLabel);
+            this.SettingsTabPage.Controls.Add(this.IPAddressTextBox);
+            this.SettingsTabPage.Location = new System.Drawing.Point(4, 54);
+            this.SettingsTabPage.Name = "SettingsTabPage";
+            this.SettingsTabPage.Padding = new System.Windows.Forms.Padding(3);
+            this.SettingsTabPage.Size = new System.Drawing.Size(1896, 783);
+            this.SettingsTabPage.TabIndex = 3;
+            this.SettingsTabPage.Text = "Settings";
+            this.SettingsTabPage.UseVisualStyleBackColor = true;
+            // 
+            // ConnectIPButton
+            // 
+            this.ConnectIPButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ConnectIPButton.Location = new System.Drawing.Point(314, 44);
+            this.ConnectIPButton.Name = "ConnectIPButton";
+            this.ConnectIPButton.Size = new System.Drawing.Size(83, 28);
+            this.ConnectIPButton.TabIndex = 15;
+            this.ConnectIPButton.Text = "Connect";
+            this.ConnectIPButton.UseVisualStyleBackColor = true;
+            this.ConnectIPButton.Click += new System.EventHandler(this.ConnectIPButton_Click);
+            // 
+            // EditIPButton
+            // 
+            this.EditIPButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.EditIPButton.Location = new System.Drawing.Point(234, 44);
+            this.EditIPButton.Name = "EditIPButton";
+            this.EditIPButton.Size = new System.Drawing.Size(65, 28);
+            this.EditIPButton.TabIndex = 14;
+            this.EditIPButton.Text = "Edit";
+            this.EditIPButton.UseVisualStyleBackColor = true;
+            this.EditIPButton.Click += new System.EventHandler(this.EditIPButton_Click);
+            // 
+            // IPAddressLabel
+            // 
+            this.IPAddressLabel.AutoSize = true;
+            this.IPAddressLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.IPAddressLabel.Location = new System.Drawing.Point(75, 22);
+            this.IPAddressLabel.Name = "IPAddressLabel";
+            this.IPAddressLabel.Size = new System.Drawing.Size(87, 16);
+            this.IPAddressLabel.TabIndex = 13;
+            this.IPAddressLabel.Text = "IP Address:";
+            // 
+            // IPAddressTextBox
+            // 
+            this.IPAddressTextBox.BackColor = System.Drawing.Color.Silver;
+            this.IPAddressTextBox.Enabled = false;
+            this.IPAddressTextBox.Location = new System.Drawing.Point(38, 41);
+            this.IPAddressTextBox.Name = "IPAddressTextBox";
+            this.IPAddressTextBox.Size = new System.Drawing.Size(176, 29);
+            this.IPAddressTextBox.TabIndex = 12;
+            // 
+            // FourHzPollTimer
+            // 
+            this.FourHzPollTimer.Interval = 250;
+            this.FourHzPollTimer.Tick += new System.EventHandler(this.FourHzPollTimer_Tick);
+            // 
+            // TitlePanel
+            // 
+            this.TitlePanel.Controls.Add(this.P7AlarmOverviewLabel);
+            this.TitlePanel.Controls.Add(this.P6AlarmOverviewLabel);
+            this.TitlePanel.Controls.Add(this.P5AlarmOverviewLabel);
+            this.TitlePanel.Controls.Add(this.P3AlarmOverviewLabel);
+            this.TitlePanel.Controls.Add(this.P2AlarmOverviewLabel);
+            this.TitlePanel.Controls.Add(this.P1AlarmOverviewLabel);
+            this.TitlePanel.Controls.Add(this.AlarmBanner);
+            this.TitlePanel.Controls.Add(this.PLCStatusLabel);
+            this.TitlePanel.Controls.Add(this.pictureBox32);
+            this.TitlePanel.Dock = System.Windows.Forms.DockStyle.Top;
+            this.TitlePanel.Location = new System.Drawing.Point(0, 0);
+            this.TitlePanel.Name = "TitlePanel";
+            this.TitlePanel.Size = new System.Drawing.Size(1904, 200);
+            this.TitlePanel.TabIndex = 1;
+            // 
+            // P7AlarmOverviewLabel
+            // 
+            this.P7AlarmOverviewLabel.AutoSize = true;
+            this.P7AlarmOverviewLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.P7AlarmOverviewLabel.ForeColor = System.Drawing.Color.LimeGreen;
+            this.P7AlarmOverviewLabel.Location = new System.Drawing.Point(12, 176);
+            this.P7AlarmOverviewLabel.Name = "P7AlarmOverviewLabel";
+            this.P7AlarmOverviewLabel.Size = new System.Drawing.Size(0, 20);
+            this.P7AlarmOverviewLabel.TabIndex = 63;
+            // 
+            // P6AlarmOverviewLabel
+            // 
+            this.P6AlarmOverviewLabel.AutoSize = true;
+            this.P6AlarmOverviewLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.P6AlarmOverviewLabel.ForeColor = System.Drawing.Color.LimeGreen;
+            this.P6AlarmOverviewLabel.Location = new System.Drawing.Point(12, 146);
+            this.P6AlarmOverviewLabel.Name = "P6AlarmOverviewLabel";
+            this.P6AlarmOverviewLabel.Size = new System.Drawing.Size(0, 20);
+            this.P6AlarmOverviewLabel.TabIndex = 62;
+            // 
+            // P5AlarmOverviewLabel
+            // 
+            this.P5AlarmOverviewLabel.AutoSize = true;
+            this.P5AlarmOverviewLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.P5AlarmOverviewLabel.ForeColor = System.Drawing.Color.LimeGreen;
+            this.P5AlarmOverviewLabel.Location = new System.Drawing.Point(12, 116);
+            this.P5AlarmOverviewLabel.Name = "P5AlarmOverviewLabel";
+            this.P5AlarmOverviewLabel.Size = new System.Drawing.Size(0, 20);
+            this.P5AlarmOverviewLabel.TabIndex = 61;
+            // 
+            // P3AlarmOverviewLabel
+            // 
+            this.P3AlarmOverviewLabel.AutoSize = true;
+            this.P3AlarmOverviewLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.P3AlarmOverviewLabel.ForeColor = System.Drawing.Color.LimeGreen;
+            this.P3AlarmOverviewLabel.Location = new System.Drawing.Point(12, 87);
+            this.P3AlarmOverviewLabel.Name = "P3AlarmOverviewLabel";
+            this.P3AlarmOverviewLabel.Size = new System.Drawing.Size(0, 20);
+            this.P3AlarmOverviewLabel.TabIndex = 60;
+            // 
+            // P2AlarmOverviewLabel
+            // 
+            this.P2AlarmOverviewLabel.AutoSize = true;
+            this.P2AlarmOverviewLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.P2AlarmOverviewLabel.ForeColor = System.Drawing.Color.LimeGreen;
+            this.P2AlarmOverviewLabel.Location = new System.Drawing.Point(12, 58);
+            this.P2AlarmOverviewLabel.Name = "P2AlarmOverviewLabel";
+            this.P2AlarmOverviewLabel.Size = new System.Drawing.Size(0, 20);
+            this.P2AlarmOverviewLabel.TabIndex = 59;
+            // 
+            // P1AlarmOverviewLabel
+            // 
+            this.P1AlarmOverviewLabel.AutoSize = true;
+            this.P1AlarmOverviewLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.P1AlarmOverviewLabel.ForeColor = System.Drawing.Color.LimeGreen;
+            this.P1AlarmOverviewLabel.Location = new System.Drawing.Point(12, 29);
+            this.P1AlarmOverviewLabel.Name = "P1AlarmOverviewLabel";
+            this.P1AlarmOverviewLabel.Size = new System.Drawing.Size(0, 20);
+            this.P1AlarmOverviewLabel.TabIndex = 58;
+            // 
+            // AlarmBanner
+            // 
+            this.AlarmBanner.AutoSize = true;
+            this.AlarmBanner.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AlarmBanner.Location = new System.Drawing.Point(12, 9);
+            this.AlarmBanner.Name = "AlarmBanner";
+            this.AlarmBanner.Size = new System.Drawing.Size(69, 20);
+            this.AlarmBanner.TabIndex = 57;
+            this.AlarmBanner.Text = "Alarms:";
+            // 
+            // PLCStatusLabel
+            // 
+            this.PLCStatusLabel.AutoSize = true;
+            this.PLCStatusLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.PLCStatusLabel.Location = new System.Drawing.Point(1687, 29);
+            this.PLCStatusLabel.Name = "PLCStatusLabel";
+            this.PLCStatusLabel.Size = new System.Drawing.Size(0, 25);
+            this.PLCStatusLabel.TabIndex = 56;
+            // 
+            // pictureBox32
+            // 
+            this.pictureBox32.Image = global::CCDI2_HMI_App.Properties.Resources.CCID2Logo;
+            this.pictureBox32.Location = new System.Drawing.Point(704, 12);
+            this.pictureBox32.Name = "pictureBox32";
+            this.pictureBox32.Size = new System.Drawing.Size(308, 171);
+            this.pictureBox32.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox32.TabIndex = 55;
+            this.pictureBox32.TabStop = false;
             // 
             // MainWindow
             // 
@@ -3794,6 +3876,7 @@
             this.Name = "MainWindow";
             this.Text = "Cameron County Irrigation District #2";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.Load += new System.EventHandler(this.MainWindow_Load);
             this.MainWindowTabControl.ResumeLayout(false);
             this.HiLineTabPage.ResumeLayout(false);
             this.HiLineTabPage.PerformLayout();
@@ -3849,18 +3932,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.P1PumpControlPictureBox)).EndInit();
             this.LowLineTabPage.ResumeLayout(false);
             this.LowLineTabPage.PerformLayout();
-            this.RTUStatusTabPage.ResumeLayout(false);
-            this.SettingsTabPage.ResumeLayout(false);
-            this.SettingsTabPage.PerformLayout();
-            this.TitlePanel.ResumeLayout(false);
-            this.TitlePanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox32)).EndInit();
-            this.RTUGroupBox.ResumeLayout(false);
-            this.RTUGroupBox.PerformLayout();
-            this.NorthRTUGroupBox.ResumeLayout(false);
-            this.NorthRTUGroupBox.PerformLayout();
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox13)).EndInit();
@@ -3911,6 +3982,18 @@
             ((System.ComponentModel.ISupportInitialize)(this.P5ValveControlPictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox69)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.P5PumpControlPictureBox)).EndInit();
+            this.RTUStatusTabPage.ResumeLayout(false);
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
+            this.NorthRTUGroupBox.ResumeLayout(false);
+            this.NorthRTUGroupBox.PerformLayout();
+            this.RTUGroupBox.ResumeLayout(false);
+            this.RTUGroupBox.PerformLayout();
+            this.SettingsTabPage.ResumeLayout(false);
+            this.SettingsTabPage.PerformLayout();
+            this.TitlePanel.ResumeLayout(false);
+            this.TitlePanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox32)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -4219,5 +4302,12 @@
         private System.Windows.Forms.PictureBox P5PumpControlPictureBox;
         private System.Windows.Forms.Panel LoLineLockoutAlarmPanel;
         private System.Windows.Forms.Label LoLineLockoutAlarmLabel;
+        private System.Windows.Forms.Label AlarmBanner;
+        private System.Windows.Forms.Label P7AlarmOverviewLabel;
+        private System.Windows.Forms.Label P6AlarmOverviewLabel;
+        private System.Windows.Forms.Label P5AlarmOverviewLabel;
+        private System.Windows.Forms.Label P3AlarmOverviewLabel;
+        private System.Windows.Forms.Label P2AlarmOverviewLabel;
+        private System.Windows.Forms.Label P1AlarmOverviewLabel;
     }
 }

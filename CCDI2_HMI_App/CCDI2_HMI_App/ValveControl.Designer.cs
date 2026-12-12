@@ -73,7 +73,7 @@
             this.ValveOff.Name = "ValveOff";
             this.ValveOff.Size = new System.Drawing.Size(75, 23);
             this.ValveOff.TabIndex = 19;
-            this.ValveOff.Text = "OFF";
+            this.ValveOff.Text = "CLOSE";
             this.ValveOff.UseVisualStyleBackColor = true;
             this.ValveOff.Click += new System.EventHandler(this.ValveOff_Click);
             // 
@@ -83,7 +83,7 @@
             this.ValveOn.Name = "ValveOn";
             this.ValveOn.Size = new System.Drawing.Size(75, 23);
             this.ValveOn.TabIndex = 18;
-            this.ValveOn.Text = "ON";
+            this.ValveOn.Text = "OPEN";
             this.ValveOn.UseVisualStyleBackColor = true;
             this.ValveOn.Click += new System.EventHandler(this.ValveOn_Click);
             // 
