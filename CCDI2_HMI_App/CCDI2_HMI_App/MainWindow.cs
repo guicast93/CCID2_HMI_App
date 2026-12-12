@@ -25,7 +25,7 @@ namespace CCDI2_HMI_App
             string bitNameLatch = "N20:9/0";   // Hardcoded string 
             string bitNameUnlatch = "N20:9/1"; // Hardcoded string 
             string valveNumber = "P1";    // Hardcoded string
-            string ValveStatus = "N7:211/0"; //Hardcoded String
+            string ValveStatus = "N7:208/8"; //Hardcoded String
             ValveControl valveForm = new ValveControl(ip, bitNameLatch, bitNameUnlatch, valveNumber, ValveStatus);
             valveForm.ShowDialog();
         }
@@ -50,7 +50,7 @@ namespace CCDI2_HMI_App
             string bitNameLatch = "N20:9/2";   // Hardcoded string
             string bitNameUnlatch = "N20:9/3"; // Hardcoded string 
             string valveNumber = "P2";    // Hardcoded string
-            string ValveStatus = "N7:211/1"; //Hardcoded String
+            string ValveStatus = "N7:208/9"; //Hardcoded String
             ValveControl valveForm = new ValveControl(ip, bitNameLatch, bitNameUnlatch, valveNumber, ValveStatus);
             valveForm.ShowDialog();
         }
@@ -58,7 +58,7 @@ namespace CCDI2_HMI_App
         private void P2PumpControlPictureBox_Click(object sender, EventArgs e)
         {
             string ip = IPAddressTextBox.Text;
-            string bitName = "B3:1/9";   // Hardcoded string -!!!!NEED CHANGE
+            string bitName = "N20:8/2";   // Hardcoded string
             string pumpNumber = "P2";    // Hardcoded string
             string PumpStatus = "N7:200/1"; //Hardcoded String
             PumpControl pumpForm = new PumpControl(ip, bitName, pumpNumber, PumpStatus);
@@ -72,7 +72,7 @@ namespace CCDI2_HMI_App
             string bitNameLatch = "N20:9/4";   // Hardcoded string
             string bitNameUnlatch = "N20:9/5"; // Hardcoded string
             string valveNumber = "P3";    // Hardcoded string
-            string ValveStatus = "N7:211/2"; //Hardcoded String
+            string ValveStatus = "N7:208/10"; //Hardcoded String
             ValveControl valveForm = new ValveControl(ip, bitNameLatch, bitNameUnlatch, valveNumber, ValveStatus);
             valveForm.ShowDialog();
         }
@@ -97,7 +97,7 @@ namespace CCDI2_HMI_App
             string bitNameLatch = "N20:9/8";   // Hardcoded string 
             string bitNameUnlatch = "N20:9/9"; // Hardcoded string 
             string valveNumber = "P5";    // Hardcoded string
-            string ValveStatus = "N7:211/4"; //Hardcoded String
+            string ValveStatus = "N7:208/12"; //Hardcoded String
             ValveControl valveForm = new ValveControl(ip, bitNameLatch, bitNameUnlatch, valveNumber, ValveStatus);
             valveForm.ShowDialog();
         }
@@ -118,8 +118,8 @@ namespace CCDI2_HMI_App
             string ip = IPAddressTextBox.Text;
             string bitNameLatch = "N20:9/10";   // Hardcoded string 
             string bitNameUnlatch = "N20:9/11"; // Hardcoded string 
-            string valveNumber = "P5";    // Hardcoded string
-            string ValveStatus = "N7:211/5"; //Hardcoded String
+            string valveNumber = "P6";    // Hardcoded string
+            string ValveStatus = "N7:208/13"; //Hardcoded String
             ValveControl valveForm = new ValveControl(ip, bitNameLatch, bitNameUnlatch, valveNumber, ValveStatus);
             valveForm.ShowDialog();
         }
@@ -128,7 +128,7 @@ namespace CCDI2_HMI_App
         {
             string ip = IPAddressTextBox.Text;
             string bitName = "N20:8/10";    // Hardcoded string
-            string pumpNumber = "P5";    // Hardcoded string
+            string pumpNumber = "P6";    // Hardcoded string
             string PumpStatus = "N7:200/5"; //Hardcoded String
             PumpControl pumpForm = new PumpControl(ip, bitName, pumpNumber, PumpStatus);
 
@@ -140,8 +140,8 @@ namespace CCDI2_HMI_App
             string ip = IPAddressTextBox.Text;
             string bitNameLatch = "N20:9/12";   // Hardcoded string 
             string bitNameUnlatch = "N20:9/13"; // Hardcoded string 
-            string valveNumber = "P6";    // Hardcoded string
-            string ValveStatus = "N7:211/6"; //Hardcoded String
+            string valveNumber = "P7";    // Hardcoded string
+            string ValveStatus = "N7:208/14"; //Hardcoded String
             ValveControl valveForm = new ValveControl(ip, bitNameLatch, bitNameUnlatch, valveNumber, ValveStatus);
             valveForm.ShowDialog();
         }
@@ -150,7 +150,7 @@ namespace CCDI2_HMI_App
         {
             string ip = IPAddressTextBox.Text;
             string bitName = "N20:8/12";    // Hardcoded string
-            string pumpNumber = "P6";    // Hardcoded string
+            string pumpNumber = "P7";    // Hardcoded string
             string PumpStatus = "N7:200/6"; //Hardcoded String
             PumpControl pumpForm = new PumpControl(ip, bitName, pumpNumber, PumpStatus);
 
@@ -163,6 +163,10 @@ namespace CCDI2_HMI_App
         //Used for Status of Tags in Timer
         private Tag statusTag = null;
 
+        // True while the disconnect message is on screen.
+        // A queued timer tick can still arrive during that box, and this stops a second popup.
+        private bool plcDisconnectNoticeOpen;
+
        //TagConnection Start
         private Tag CreateStatusTag()
         {
@@ -173,14 +177,64 @@ namespace CCDI2_HMI_App
                 Gateway = IPAddressTextBox.Text,
                 PlcType = PlcType.MicroLogix,
                 Protocol = Protocol.ab_eip,
-                Timeout = TimeSpan.FromSeconds(2)
+                Timeout = TimeSpan.FromSeconds(5)
             };
             tag.Initialize();
             return tag;
         }
+
+        // Lost PLC connection. Status lamps are Panel controls, so this walks the form
+        // and sets each one to Transparent. The last green, red, or gray color is then gone.
+        // TitlePanel is the header, so its color stays.
+        private void SetStatusPanelsTransparent()
+        {
+            SetStatusPanelsTransparent(this);
+        }
+
+        private void SetStatusPanelsTransparent(Control parent)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control is Panel panel && panel != TitlePanel)
+                    panel.BackColor = Color.Transparent;
+
+                if (control.HasChildren)
+                    SetStatusPanelsTransparent(control);
+            }
+        }
+
+        // One popup per disconnect. The timer is already stopped before this runs.
+        // The operator has to press OK. The flag blocks a second box if another tick
+        // lands while this one is still open. ActiveForm keeps it in front of a pump or valve window.
+        private void ShowPlcDisconnectedNotice()
+        {
+            if (plcDisconnectNoticeOpen)
+                return;
+
+            plcDisconnectNoticeOpen = true;
+            try
+            {
+                IWin32Window owner = Form.ActiveForm ?? this;
+                MessageBox.Show(
+                    owner,
+                    "Lost connection to the PLC.\r\n\r\nPress OK to acknowledge. Check the network and the IP address, then press Connect.",
+                    "No PLC Connection",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                plcDisconnectNoticeOpen = false;
+            }
+        }
+
         //Timer reading all inputs
         private void FourHzPollTimer_Tick(object sender, EventArgs e)
         {
+            // Do nothing while the operator is still looking at the disconnect message.
+            if (plcDisconnectNoticeOpen)
+                return;
+
             try
             {
                 if (statusTag == null)
@@ -193,6 +247,8 @@ namespace CCDI2_HMI_App
                     PLCStatusLabel.ForeColor = Color.Red;
                     //Change Time Staus depending on Connection Status
                     FourHzPollTimer.Enabled = false;
+                    // Lamp colors are no longer live. Clear them before the popup.
+                    SetStatusPanelsTransparent();
 
                     //Pump and Valve Click Disable with No PLC Connection
                     P1PumpControlPictureBox.Enabled = false;
@@ -225,54 +281,27 @@ namespace CCDI2_HMI_App
                     //Tag Logic Status
                     statusTag.Dispose();
                     statusTag = null;
+                    // Screen is already updated. This waits until the operator presses OK.
+                    ShowPlcDisconnectedNotice();
                     return;
                     
                 }
                 PLCStatusLabel.Text = "PLC Connected";
                 PLCStatusLabel.ForeColor = Color.LimeGreen;
 
-                //Pump and Valve Click Enable with PLC Connection
-                P1PumpControlPictureBox.Enabled = true;
-                P1PumpControlPictureBox.BackColor = Color.Transparent;
-                P2PumpControlPictureBox.Enabled = true;
-                P2PumpControlPictureBox.BackColor = Color.Transparent;
-                P3PumpControlPictureBox.Enabled = true;
-                P3PumpControlPictureBox.BackColor = Color.Transparent;
-                P5PumpControlPictureBox.Enabled = true;
-                P5PumpControlPictureBox.BackColor = Color.Transparent;
-                P6PumpControlPictureBox.Enabled = true;
-                P6PumpControlPictureBox.BackColor = Color.Transparent;
-                P7PumpControlPictureBox.Enabled = true;
-                P7PumpControlPictureBox.BackColor = Color.Transparent;
-
-
-                P1ValveControlPictureBox.Enabled = true;
-                P1ValveControlPictureBox.BackColor = Color.Transparent;
-                P2ValveControlPictureBox.Enabled = true;
-                P2ValveControlPictureBox.BackColor = Color.Transparent;
-                P3ValveControlPictureBox.Enabled = true;
-                P3ValveControlPictureBox.BackColor = Color.Transparent;
-                P5ValveControlPictureBox.Enabled = true;
-                P5ValveControlPictureBox.BackColor = Color.Transparent;
-                P6ValveControlPictureBox.Enabled = true;
-                P6ValveControlPictureBox.BackColor = Color.Transparent;
-                P7ValveControlPictureBox.Enabled = true;
-                P7ValveControlPictureBox.BackColor = Color.Transparent;
-
-
                 statusTag.Read();
 
                 // ---------- Words ----------
                 short w200 = statusTag.GetInt16(0);   // N7:200
-                short w201 = statusTag.GetInt16(1);   // N7:201
-                short w202 = statusTag.GetInt16(2);   // N7:202
-                short w203 = statusTag.GetInt16(3);   // N7:203
-                short w206 = statusTag.GetInt16(6);   // N7:206
-                short w207 = statusTag.GetInt16(7);   // N7:207
-                short w208 = statusTag.GetInt16(8);   // N7:208
-                short w209 = statusTag.GetInt16(9);   // N7:209
-                short w211 = statusTag.GetInt16(11);  // N7:211
-                short w212 = statusTag.GetInt16(12);  // N7:212
+                short w201 = statusTag.GetInt16(2);   // N7:201
+                short w202 = statusTag.GetInt16(4);   // N7:202
+                short w203 = statusTag.GetInt16(6);   // N7:203
+                short w206 = statusTag.GetInt16(12);   // N7:206
+                short w207 = statusTag.GetInt16(14);   // N7:207
+                short w208 = statusTag.GetInt16(16);   // N7:208
+                short w209 = statusTag.GetInt16(18);   // N7:209
+                short w211 = statusTag.GetInt16(22);  // N7:211
+                short w212 = statusTag.GetInt16(24);  // N7:212
 
                 // ============================================================
                 // N7:200 – Outputs
@@ -395,48 +424,42 @@ namespace CCDI2_HMI_App
                 P1RemotePanel.BackColor = p1Remote ? Color.LimeGreen : Color.Gray;
                 P1PumpControlPictureBox.Enabled = p1Remote ? true : false;
                 P1PumpControlPictureBox.BackColor = p1Remote ? Color.Transparent : Color.Gray;
-                P1ValveControlPictureBox.Enabled = p1Remote ? true : false;
-                P1ValveControlPictureBox.BackColor = p1Remote ? Color.Transparent : Color.Gray;
+             
 
                 // N7:206/9  P2 Remote
                 bool p2Remote = (w206 & (1 << 9)) != 0;
                 P2RemotePanel.BackColor = p2Remote ? Color.LimeGreen : Color.Gray;
                 P2PumpControlPictureBox.Enabled = p2Remote ? true : false;
                 P2PumpControlPictureBox.BackColor = p2Remote ? Color.Transparent : Color.Gray;
-                P2ValveControlPictureBox.Enabled = p1Remote ? true : false;
-                P2ValveControlPictureBox.BackColor = p1Remote ? Color.Transparent : Color.Gray;
+    
 
                 // N7:206/10 P3 Remote
                 bool p3Remote = (w206 & (1 << 10)) != 0;
                 P3RemotePanel.BackColor = p3Remote ? Color.LimeGreen : Color.Gray;
                 P3PumpControlPictureBox.Enabled = p3Remote ? true : false;
                 P3PumpControlPictureBox.BackColor = p3Remote ? Color.Transparent : Color.Gray;
-                P3ValveControlPictureBox.Enabled = p1Remote ? true : false;
-                P3ValveControlPictureBox.BackColor = p1Remote ? Color.Transparent : Color.Gray;
+         
 
                 // N7:206/12 P5 Remote
                 bool p5Remote = (w206 & (1 << 12)) != 0;
                 P5RemotePanel.BackColor = p5Remote ? Color.LimeGreen : Color.Gray;
                 P5PumpControlPictureBox.Enabled = p5Remote ? true : false;
                 P5PumpControlPictureBox.BackColor = p5Remote ? Color.Transparent : Color.Gray;
-                P5ValveControlPictureBox.Enabled = p1Remote ? true : false;
-                P5ValveControlPictureBox.BackColor = p1Remote ? Color.Transparent : Color.Gray;
+  
 
                 // N7:206/13 P6 Remote
                 bool p6Remote = (w206 & (1 << 13)) != 0;
                 P6RemotePanel.BackColor = p6Remote ? Color.LimeGreen : Color.Gray;
                 P6PumpControlPictureBox.Enabled = p6Remote ? true : false;
                 P6PumpControlPictureBox.BackColor = p6Remote ? Color.Transparent : Color.Gray;
-                P6ValveControlPictureBox.Enabled = p1Remote ? true : false;
-                P6ValveControlPictureBox.BackColor = p1Remote ? Color.Transparent : Color.Gray;
+               
 
                 // N7:206/14 P7 Remote
                 bool p7Remote = (w206 & (1 << 14)) != 0;
                 P7RemotePanel.BackColor = p7Remote ? Color.LimeGreen : Color.Gray;
                 P7PumpControlPictureBox.Enabled = p7Remote ? true : false;
                 P7PumpControlPictureBox.BackColor = p7Remote ? Color.Transparent : Color.Gray;
-                P7ValveControlPictureBox.Enabled = p1Remote ? true : false;
-                P7ValveControlPictureBox.BackColor = p1Remote ? Color.Transparent : Color.Gray;
+
 
                 // ============================================================
                 // N7:207 – Lockout + Winding Temp Alm
@@ -468,7 +491,7 @@ namespace CCDI2_HMI_App
 
                 // N7:207/8  P1 Winding Temp Alm
                 bool p1WindingTempAlm = (w207 & (1 << 8)) != 0;
-                P1WindingTempAlmPanel.BackColor = p1WindingTempAlm ? Color.Red : Color.LimeGreen;
+                P1WindingTempAlmPanel.BackColor = p1WindingTempAlm ? Color.Red : Color.Gray;
 
                 // N7:207/9  P2 Winding Temp Alm
                 bool p2WindingTempAlm = (w207 & (1 << 9)) != 0;
@@ -496,7 +519,7 @@ namespace CCDI2_HMI_App
 
                 // N7:208/0  P1 Bearing Temp Alm
                 bool p1BearingTempAlm = (w208 & (1 << 0)) != 0;
-                P1BearingTempAlmPanel.BackColor = p1BearingTempAlm ? Color.Red : Color.LimeGreen;
+                P1BearingTempAlmPanel.BackColor = p1BearingTempAlm ? Color.Red : Color.Gray;
 
                 // N7:208/1  P2 Bearing Temp Alm
                 bool p2BearingTempAlm = (w208 & (1 << 1)) != 0;
@@ -517,6 +540,78 @@ namespace CCDI2_HMI_App
                 // N7:208/6  P7 Bearing Temp Alm
                 bool p7BearingTempAlm = (w208 & (1 << 6)) != 0;
                 P7BearingTempAlmPanel.BackColor = p7BearingTempAlm ? Color.Red : Color.Gray;
+
+                // P1 alarm overview: lockout, winding temp, or bearing temp
+                if (p1LockoutAlm || p1WindingTempAlm || p1BearingTempAlm)
+                {
+                    P1AlarmOverviewLabel.Text = "P1 Alarm Active";
+                    P1AlarmOverviewLabel.ForeColor = Color.Red;
+                }
+                else
+                {
+                    P1AlarmOverviewLabel.Text = "No P1 Alarms";
+                    P1AlarmOverviewLabel.ForeColor = Color.LimeGreen;
+                }
+
+                // P2 alarm overview: lockout, winding temp, or bearing temp
+                if (p2LockoutAlm || p2WindingTempAlm || p2BearingTempAlm)
+                {
+                    P2AlarmOverviewLabel.Text = "P2 Alarm Active";
+                    P2AlarmOverviewLabel.ForeColor = Color.Red;
+                }
+                else
+                {
+                    P2AlarmOverviewLabel.Text = "No P2 Alarms";
+                    P2AlarmOverviewLabel.ForeColor = Color.LimeGreen;
+                }
+
+                // P3 alarm overview: lockout, winding temp, or bearing temp
+                if (p3LockoutAlm || p3WindingTempAlm || p3BearingTempAlm)
+                {
+                    P3AlarmOverviewLabel.Text = "P3 Alarm Active";
+                    P3AlarmOverviewLabel.ForeColor = Color.Red;
+                }
+                else
+                {
+                    P3AlarmOverviewLabel.Text = "No P3 Alarms";
+                    P3AlarmOverviewLabel.ForeColor = Color.LimeGreen;
+                }
+
+                // P5 alarm overview: lockout, winding temp, or bearing temp
+                if (p5LockoutAlm || p5WindingTempAlm || p5BearingTempAlm)
+                {
+                    P5AlarmOverviewLabel.Text = "P5 Alarm Active";
+                    P5AlarmOverviewLabel.ForeColor = Color.Red;
+                }
+                else
+                {
+                    P5AlarmOverviewLabel.Text = "No P5 Alarms";
+                    P5AlarmOverviewLabel.ForeColor = Color.LimeGreen;
+                }
+
+                // P6 alarm overview: lockout, winding temp, or bearing temp
+                if (p6LockoutAlm || p6WindingTempAlm || p6BearingTempAlm)
+                {
+                    P6AlarmOverviewLabel.Text = "P6 Alarm Active";
+                    P6AlarmOverviewLabel.ForeColor = Color.Red;
+                }
+                else
+                {
+                    P6AlarmOverviewLabel.Text = "No P6 Alarms";
+                    P6AlarmOverviewLabel.ForeColor = Color.LimeGreen;
+                }
+
+                // P7 alarm overview: lockout, winding temp, or bearing temp
+                if (p7LockoutAlm || p7WindingTempAlm || p7BearingTempAlm)
+                {
+                    P7AlarmOverviewLabel.Text = "P7 Alarm Active";
+                    P7AlarmOverviewLabel.ForeColor = Color.Red;
+                }
+                else
+                {
+                    P7AlarmOverviewLabel.Text = "No P7 Alarms";
+                    P7AlarmOverviewLabel.ForeColor = Color.LimeGreen;
+                }
 
                 // N7:208/8  P1 Vlv OP LS
                 bool p1VlvOPLS = (w208 & (1 << 8)) != 0;
@@ -590,14 +685,20 @@ namespace CCDI2_HMI_App
                 // N7:209/8  P1 Vlv Remote ss
                 bool p1VlvRemotess = (w209 & (1 << 8)) != 0;
                 P1VlvRemotessPanel.BackColor = p1VlvRemotess ? Color.LimeGreen : Color.Gray;
+                P1ValveControlPictureBox.Enabled = p1VlvRemotess ? true : false;
+                P1ValveControlPictureBox.BackColor = p1VlvRemotess ? Color.Transparent : Color.Gray;
 
                 // N7:209/9  P2 Vlv Remote ss
                 bool p2VlvRemotess = (w209 & (1 << 9)) != 0;
                 P2VlvRemotessPanel.BackColor = p2VlvRemotess ? Color.LimeGreen : Color.Gray;
+                P2ValveControlPictureBox.Enabled = p2VlvRemotess ? true : false;
+                P2ValveControlPictureBox.BackColor = p2VlvRemotess ? Color.Transparent : Color.Gray;
 
                 // N7:209/10 P3 Vlv Remote ss
                 bool p3VlvRemotess = (w209 & (1 << 10)) != 0;
                 P3VlvRemotessPanel.BackColor = p3VlvRemotess ? Color.LimeGreen : Color.Gray;
+                P3ValveControlPictureBox.Enabled = p3VlvRemotess ? true : false;
+                P3ValveControlPictureBox.BackColor = p3VlvRemotess ? Color.Transparent : Color.Gray;
 
                 // N7:209/11 P4 Vlv Remote ss
                 bool p4VlvRemotess = (w209 & (1 << 11)) != 0;
@@ -606,14 +707,20 @@ namespace CCDI2_HMI_App
                 // N7:209/12 P5 Vlv Remote ss
                 bool p5VlvRemotess = (w209 & (1 << 12)) != 0;
                 P5VlvRemotessPanel.BackColor = p5VlvRemotess ? Color.LimeGreen : Color.Gray;
+                P5ValveControlPictureBox.Enabled = p5VlvRemotess ? true : false;
+                P5ValveControlPictureBox.BackColor = p5VlvRemotess ? Color.Transparent : Color.Gray;
 
                 // N7:209/13 P6 Vlv Remote ss
                 bool p6VlvRemotess = (w209 & (1 << 13)) != 0;
                 P6VlvRemotessPanel.BackColor = p6VlvRemotess ? Color.LimeGreen : Color.Gray;
+                P6ValveControlPictureBox.Enabled = p6VlvRemotess ? true : false;
+                P6ValveControlPictureBox.BackColor = p6VlvRemotess ? Color.Transparent : Color.Gray;
 
                 // N7:209/14 P7 Vlv Remote ss
                 bool p7VlvRemotess = (w209 & (1 << 14)) != 0;
                 P7VlvRemotessPanel.BackColor = p7VlvRemotess ? Color.LimeGreen : Color.Gray;
+                P7ValveControlPictureBox.Enabled = p7VlvRemotess ? true : false;
+                P7ValveControlPictureBox.BackColor = p7VlvRemotess ? Color.Transparent : Color.Gray;
 
                 // N7:209/15 P8 Vlv Remote ss
                 bool p8VlvRemotess = (w209 & (1 << 15)) != 0;
@@ -698,6 +805,8 @@ namespace CCDI2_HMI_App
                 PLCStatusLabel.ForeColor = Color.Red;
                 //Change Time Staus depending on Connection Status
                 FourHzPollTimer.Enabled = false;
+                // Read failed mid-cycle. Same cleanup as a dead tag status above.
+                SetStatusPanelsTransparent();
 
                 //Pump Disable with failed PLC Connection
                 P1PumpControlPictureBox.Enabled = false;
@@ -732,6 +841,9 @@ namespace CCDI2_HMI_App
                     statusTag.Dispose();
                     statusTag = null;
                 }
+
+                // Screen is already updated. This waits until the operator presses OK.
+                ShowPlcDisconnectedNotice();
             }
         }
 
@@ -745,6 +857,18 @@ namespace CCDI2_HMI_App
         {
             IPAddressTextBox.Enabled = false;
             IPAddressTextBox.BackColor = Color.Silver;
+
+            // Save the IP just entered. It is a user setting, so the next launch loads this value.
+            Properties.Settings.Default.IPAddress = IPAddressTextBox.Text;
+            Properties.Settings.Default.Save();
+
+            // Drop the old tag. The next tick builds a new one from the text box above.
+            if (statusTag != null)
+            {
+                statusTag.Dispose();
+                statusTag = null;
+            }
+
             FourHzPollTimer.Enabled = true;
         }
 
@@ -758,6 +882,19 @@ namespace CCDI2_HMI_App
         private void P8ValveControlPictureBox_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void MainWindow_Load(object sender, EventArgs e)
+        {
+            // Last IP saved by Connect. The first run uses the project default, 192.168.1.10.
+            IPAddressTextBox.Text = Properties.Settings.Default.IPAddress;
+            FourHzPollTimer.Enabled = true;
+        }
+
+        private void testwords_Click(object sender, EventArgs e)
+        {
+            TestWords testWords = new TestWords();
+            testWords.Show();
         }
     }
 }
